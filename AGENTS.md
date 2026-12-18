@@ -6,8 +6,12 @@ and response schemas into database-backed HTTP APIs over Turso and PostgreSQL
 
 ## Standards and guardrails
 
-- Read and follow [contributing/error-handling.md](contributing/error-handling.md)
-  before adding or changing Rust error types.
+- Read and follow the
+  [Rust coding standards](contributing/rust-coding-standards.md) before
+  writing, planning, or reviewing Rust changes.
+- Before editing code or reviewing a PR, check
+  [.agents/defensive-patterns.md](.agents/defensive-patterns.md) for the change
+  surface you touch.
 - Before adding, changing, or reviewing error types, foreign-error boundary
   conversions, or failure-recovery control flow, read
   [.agents/error-architecture.md](.agents/error-architecture.md).
@@ -29,6 +33,19 @@ the same PR when observable behavior changes:
 | Migration loading, validation, history integrity | [docs/migrations.md](docs/migrations.md) |
 | Standalone listeners, `DataService` embedding, HTTP errors | [docs/http.md](docs/http.md) |
 | Release packaging, container lifecycle, CI gates | [docs/delivery.md](docs/delivery.md) |
+
+## Workspace layout
+
+```text
+src/               Library crate and `sqlrest` binary (`error`, `execution`, `http`, `loader`, `migration`, `params`, `registry`, `response`, `sql`, drivers, `workspace`)
+tests/             Contract integration suites (`*_contract.rs`)
+docs/              Behavioral and delivery contract documents (`migrations.md` and `registry.md` included into rustdoc)
+examples/          Runnable Todolist, Ledger, and generated TypeScript SDK examples
+skills/            Distributable runtime skill (`skills/sqlrest-runtime/`)
+CONTRIBUTING.md    Contributor guide
+contributing/      Workspace coding standards
+.agents/           Agent-only checklists and workflow references
+```
 
 ## Verification gates
 

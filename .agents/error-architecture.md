@@ -1,8 +1,8 @@
 # Error architecture for agents
 
 Implementation and review reference for `sqlrest`'s value-typed error model.
-Normative crate rules live in
-[contributing/error-handling.md](../contributing/error-handling.md); this
+Normative crate rules live in the
+[Rust coding standards](../contributing/rust-coding-standards.md#error-handling); this
 document maps where each failure lives, how database and parsing errors convert
 at crate boundaries without leaking private driver diagnostics over HTTP, which
 legacy shapes are being retired, and what reviewers must verify.
@@ -24,7 +24,8 @@ Choose the representation from the role of the failure:
 Public sub-enums stay strictly payload-only (`pub fn` returns
 `Result<T, SqlrestError>`) and follow the value-typed contract
 (`Clone + Debug + PartialEq + Eq + thiserror::Error`, `#[non_exhaustive]`)
-defined in [contributing/error-handling.md](../contributing/error-handling.md):
+defined in the
+[Rust coding standards](../contributing/rust-coding-standards.md#error-handling):
 
 | Sub-enum | Owning domain boundary | Accessor | Wire codes covered |
 | --- | --- | --- | --- |
